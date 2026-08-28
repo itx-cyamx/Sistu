@@ -1,0 +1,461 @@
+# Sistu
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Meri Pyari Behna 🌷</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family:"Trebuchet MS", sans-serif;
+    background:linear-gradient(135deg,#fff5fa,#fce7f3,#fffaf2);
+    color:#713b55;
+    overflow-x:hidden;
+}
+
+/* Floating flowers */
+.floating{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.floating span{
+    position:absolute;
+    bottom:-50px;
+    font-size:25px;
+    animation:rise 9s linear infinite;
+    opacity:.7;
+}
+
+.floating span:nth-child(1){left:8%;animation-delay:0s}
+.floating span:nth-child(2){left:25%;animation-delay:2s}
+.floating span:nth-child(3){left:45%;animation-delay:4s}
+.floating span:nth-child(4){left:68%;animation-delay:1s}
+.floating span:nth-child(5){left:88%;animation-delay:3s}
+
+@keyframes rise{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+    20%{opacity:.8;}
+    100%{
+        transform:translateY(-115vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Main */
+.container{
+    width:100%;
+    max-width:760px;
+    margin:auto;
+    padding:35px 18px 70px;
+}
+
+/* Top */
+.top{
+    text-align:center;
+    padding:25px 10px;
+}
+
+.rakhi{
+    font-size:78px;
+    animation:heartbeat 2s infinite;
+}
+
+@keyframes heartbeat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.12)}
+}
+
+.small{
+    margin-top:10px;
+    font-size:16px;
+    color:#a45d7d;
+    letter-spacing:1px;
+}
+
+h1{
+    margin-top:12px;
+    font-size:46px;
+    color:#c6537b;
+    text-shadow:0 3px 12px rgba(198,83,123,.18);
+}
+
+.subtitle{
+    margin-top:10px;
+    font-size:20px;
+}
+
+/* Main card */
+.card{
+    margin-top:25px;
+    background:rgba(255,255,255,.9);
+    border-radius:35px;
+    padding:35px 25px;
+    box-shadow:0 15px 45px rgba(139,63,99,.14);
+    border:1px solid #f4c5d7;
+    position:relative;
+}
+
+.card:before{
+    content:"♡";
+    position:absolute;
+    top:15px;
+    left:22px;
+    font-size:30px;
+    color:#f1a8c1;
+}
+
+.card:after{
+    content:"♡";
+    position:absolute;
+    bottom:15px;
+    right:22px;
+    font-size:30px;
+    color:#f1a8c1;
+}
+
+.message{
+    text-align:center;
+    font-size:19px;
+    line-height:1.9;
+}
+
+.message .highlight{
+    color:#c6537b;
+    font-size:23px;
+    font-weight:bold;
+}
+
+/* Surprise button */
+.button-area{
+    text-align:center;
+    margin-top:30px;
+}
+
+button{
+    border:none;
+    padding:15px 28px;
+    border-radius:50px;
+    background:linear-gradient(135deg,#e7799e,#c6537b);
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(198,83,123,.3);
+    transition:.25s;
+}
+
+button:hover{
+    transform:translateY(-3px) scale(1.03);
+}
+
+#surprise{
+    display:none;
+    margin-top:25px;
+    text-align:center;
+    font-size:19px;
+    line-height:1.7;
+    animation:appear 1s ease;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Rakhi section */
+.rakhi-box{
+    margin-top:30px;
+    padding:30px 20px;
+    text-align:center;
+    border-radius:30px;
+    background:linear-gradient(135deg,#fff,#fff0f5);
+    border:2px dashed #e8a6be;
+}
+
+.rakhi-circle{
+    width:115px;
+    height:115px;
+    margin:auto;
+    border-radius:50%;
+    background:radial-gradient(circle,#fff 25%,#f5abc4 27%,#d85d89 45%,#f6b7cd 47%,#fff0f5 70%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    box-shadow:0 8px 25px rgba(200,82,123,.2);
+}
+
+.rakhi-box h2{
+    margin-top:18px;
+    color:#c6537b;
+}
+
+.rakhi-box p{
+    margin-top:10px;
+    line-height:1.7;
+    font-size:17px;
+}
+
+/* Ending */
+.end{
+    text-align:center;
+    margin-top:35px;
+}
+
+.end .hearts{
+    font-size:30px;
+    letter-spacing:7px;
+}
+
+.end h2{
+    margin-top:15px;
+    font-size:27px;
+    color:#c6537b;
+}
+
+.end p{
+    margin-top:8px;
+    font-size:16px;
+}
+
+/* Mobile */
+@media(max-width:520px){
+
+    h1{
+        font-size:36px;
+    }
+
+    .rakhi{
+        font-size:65px;
+    }
+
+    .message{
+        font-size:17px;
+        line-height:1.8;
+    }
+
+    .message .highlight{
+        font-size:21px;
+    }
+
+    .card{
+        padding:30px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating decoration -->
+<div class="floating">
+    <span>🌸</span>
+    <span>💗</span>
+    <span>✨</span>
+    <span>🌷</span>
+    <span>💕</span>
+</div>
+
+
+<div class="container">
+
+    <!-- Heading -->
+    <div class="top">
+
+        <div class="rakhi">🎀</div>
+
+        <div class="small">
+            A little surprise for someone very special...
+        </div>
+
+        <h1>Meri Pyari Behna ❤️</h1>
+
+        <div class="subtitle">
+            Happy Raksha Bandhan 🌸
+        </div>
+
+    </div>
+
+
+    <!-- Emotional Message -->
+    <div class="card">
+
+        <div class="message">
+
+            <div class="highlight">
+                Meri pyaari behna, 🥹❤️
+            </div>
+
+            <br>
+
+            Raksha Bandhan mere liye sirf ek tyohar nahi hai,
+            balki aapke saath jude us khoobsurat rishte ko
+            celebrate karne ka ek bahut pyaara din hai. 🌷
+
+            <br><br>
+
+            Zindagi mein chahe kitne bhi log aayein,
+            kuch rishte hamesha dil ke bahut kareeb rehte hain...
+            aur aap unhi rishton mein se ek hain. 💗
+
+            <br><br>
+
+            Kabhi hasi-mazaak, kabhi choti si nok-jhok,
+            aur kabhi bina kuch kahe ek dusre ko samajh lena —
+            yahi toh humare rishte ko itna special banata hai. 🫶
+
+            <br><br>
+
+            Main dil se bas yahi dua karta hoon ki
+            aapki zindagi hamesha khushiyon se bhari rahe,
+            aapke har sapne poore hon,
+            aur aapke chehre ki ye pyaari si smile
+            kabhi kam na ho. ✨
+
+            <br><br>
+
+            <b>
+                Aap hamesha khush rahiye,
+                muskurati rahiye aur apne saare dreams
+                poore kijiye. 🌸
+            </b>
+
+            <br><br>
+
+            Aap sirf meri behna nahi,
+            meri life ka ek bahut hi pyaara hissa hain. ❤️
+
+            <br><br>
+
+            <div class="highlight">
+                Happy Raksha Bandhan, meri pyari behna! 🎀💖
+            </div>
+
+        </div>
+
+
+        <!-- Button -->
+        <div class="button-area">
+
+            <button onclick="showSurprise()">
+                💌 Ek Choti Si Baat
+            </button>
+
+            <div id="surprise">
+                Aapko shayad ye gift chota lage... 🥹
+                <br>
+                Lekin iske andar jo feelings hain,
+                woh dil se hain. ❤️
+                <br><br>
+                <b>
+                    Thank you hamesha meri pyari behna
+                    rehne ke liye. 🌷
+                </b>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Rakhi -->
+    <div class="rakhi-box">
+
+        <div class="rakhi-circle">
+            🎀
+        </div>
+
+        <h2>Ek Pyaara Sa Rishta ❤️</h2>
+
+        <p>
+            Ye rakhi sirf ek dhaaga nahi,
+            balki pyaar, care aur ek dusre ke liye
+            hamesha special rehne ki yaad hai. 🌸
+        </p>
+
+    </div>
+
+
+    <!-- Ending -->
+    <div class="end">
+
+        <div class="hearts">
+            💗 ✨ 💕 ✨ 💗
+        </div>
+
+        <h2>
+            Aapki smile hamesha bani rahe 🌷
+        </h2>
+
+        <p>
+            With lots of love ❤️
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function showSurprise(){
+
+    const box = document.getElementById("surprise");
+
+    box.style.display = "block";
+
+    for(let i = 0; i < 12; i++){
+
+        const heart = document.createElement("span");
+
+        heart.innerHTML = ["💗","💕","🌸","✨"][Math.floor(Math.random()*4)];
+
+        heart.style.position = "fixed";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.top = "55vh";
+        heart.style.fontSize = "25px";
+        heart.style.zIndex = "10";
+        heart.style.transition = "2s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+
+            heart.style.transform =
+                `translateY(-${150 + Math.random()*250}px) scale(1.5)`;
+
+            heart.style.opacity = "0";
+
+        },50);
+
+        setTimeout(() => {
+            heart.remove();
+        },2200);
+    }
+}
+
+</script>
+
+</body>
+  </html>
